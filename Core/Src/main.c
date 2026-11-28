@@ -394,6 +394,14 @@ void show_status(int room)
     game_print("\r\n--------------------------------\r\n");
 }
 
+//shows a title at the start
+void title_screen(void)
+{
+    game_print("\033[2J\033[H");
+    game_print("=== LOST ===\r\n\r\n");
+    game_print("Press any key to start...\r\n");
+    game_getchar();
+}
 
 //main menu function
 int main_menu(void)
@@ -523,10 +531,12 @@ int main(void)
   MX_GPIO_Init();
   MX_USART2_UART_Init();
 
+  title_screen();
+
   while (1)
   {
-	    character_screen();
-	    run_game();
+    character_screen();
+    run_game();
   }
 
 }
