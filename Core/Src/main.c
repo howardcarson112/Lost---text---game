@@ -394,6 +394,30 @@ void show_status(int room)
     game_print("\r\n--------------------------------\r\n");
 }
 
+
+//main menu function
+int main_menu(void)
+{
+    char input[8];
+
+    while (1) {
+		//clears page 
+        game_print("\033[2J\033[H");
+        game_print("=== MAIN MENU ===\r\n\r\n");
+        game_print("  1) Continue\r\n");
+        game_print("  2) Restart game\r\n");
+        game_print("> ");
+        game_readline(input, sizeof input);
+
+        if (input[0] == '1') return 0;
+        if (input[0] == '2') return 1;
+
+        game_print("Invalid choice.\r\n");
+        game_print("Press any key to continue...\r\n");
+        game_getchar();
+    }
+}
+
 //character customization function
 void character_screen(void)
 {
