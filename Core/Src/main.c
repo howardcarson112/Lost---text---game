@@ -479,8 +479,17 @@ void run_game(void)
             snprintf(line, sizeof line, "  %d) %s\r\n", i + 1, r->options[i]);
             game_print(line);
         }
+		//adds main menu as an option whenever given the option to go to another room
+        game_print("  0) Main menu\r\n");
         game_print("> ");
         game_readline(input, sizeof input);
+
+		//if they input the number fior main menu it send them there and if they input a 1, 
+		//they continue where they left off in the same room
+        if (input[0] == '0') {
+            if (main_menu()) return;
+            continue;
+        }
 
         int choice = input[0] - '1';
         if (choice >= 0 && choice < 3 && r->options[choice]) {
@@ -503,8 +512,6 @@ void run_game(void)
     game_print("\r\nGame over. Press any key to play again.\r\n");
     game_getchar();
 }
-
-
 
 int main(void)
 {
